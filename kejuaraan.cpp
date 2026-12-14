@@ -1,4 +1,5 @@
 #include "kejuaraan.h"
+#include <iomanip>
 
 static string inputStr(string label) {
     string s;
@@ -15,6 +16,7 @@ static int inputInt(string label) {
         cin.ignore(1000, '\n');
         cout << "Input harus angka! " << label;
     }
+    cin.ignore(1000, '\n');
     return val;
 }
 
@@ -36,6 +38,91 @@ static int hitungRelasi(ListRelasi LR, adrParent P, adrChild C) {
         if ((P != Nil && R->peserta == P) || (C != Nil && R->kejuaraan == C)) n++;
     }
     return n;
+}
+
+static const int LM = 60;
+
+static string fit(string s, int w) {
+    if ((int)s.size() > w) s = s.substr(0, w - 3) + "...";
+    return s + string(w - s.size(), ' ');
+}
+
+static void garisKartu() { cout << string(LM, '-') << endl; }
+
+static void infoBaris(string label, string nilai) {
+    cout << "    " << left << setw(10) << label << ": " << nilai << endl;
+}
+
+static void kartuPeserta(int no, adrParent P) {
+    cout << " " << no << ". " << P->info.namaPeserta << endl;
+    infoBaris("ID", P->info.idPeserta);
+    infoBaris("Instansi", P->info.asalInstansi);
+    infoBaris("Usia", to_string(P->info.usia) + " tahun");
+}
+
+static void kartuKejuaraan(int no, adrChild C) {
+    cout << " " << no << ". " << C->info.namaKejuaraan << endl;
+    infoBaris("ID", C->info.idKejuaraan);
+    infoBaris("Kategori", C->info.kategori);
+    infoBaris("Tahun", to_string(C->info.tahun));
+}
+
+static void subBaris(string label, string nilai) {
+    cout << "           " << left << setw(9) << label << ": " << nilai << endl;
+}
+
+static void daftarKejuaraan(ListRelasi LR, adrParent P) { 
+    int n = hitungRelasi(LR, P, Nil), no = 0;
+    infoBaris("Kejuaraan", to_string(n) + " diikuti");
+    if (n == 0) cout << "      (belum mengikuti kejuaraan apa pun)" << endl;
+    for (adrRelasi R = LR.firstRelasi; R != Nil; R = R->next) {
+        if (R->peserta == P) {
+            cout << "      " << ++no << ") " << R->kejuaraan->info.namaKejuaraan << endl;
+            subBaris("ID", R->kejuaraan->info.idKejuaraan);
+            subBaris("Kategori", R->kejuaraan->info.kategori);
+            subBaris("Tahun", to_string(R->kejuaraan->info.tahun));
+        }
+    }
+}
+
+static void daftarPeserta(ListRelasi LR, adrChild C) { 
+    int n = hitungRelasi(LR, Nil, C), no = 0;
+    infoBaris("Peserta", to_string(n) + " terdaftar");
+    if (n == 0) cout << "      (belum ada peserta yang mengikuti kejuaraan ini)" << endl;
+    for (adrRelasi R = LR.firstRelasi; R != Nil; R = R->next) {
+        if (R->kejuaraan == C) {
+            cout << "      " << ++no << ") " << R->peserta->info.namaPeserta << endl;
+            subBaris("ID", R->peserta->info.idPeserta);
+            subBaris("Instansi", R->peserta->info.asalInstansi);
+            subBaris("Usia", to_string(R->peserta->info.usia) + " tahun");
+        }
+    }
+}
+
+void cetakJudul(string teks, int lebar) {
+    int sisa = lebar - (int)teks.size();
+    cout << string(lebar, '=') << endl << string(sisa / 2, ' ') << teks << endl << string(lebar, '=') << endl;
+}
+
+void jeda() {
+    cout << "\nTekan Enter untuk kembali ke menu...";
+    cin.get();
+}
+
+void tampilMenu() {
+    const char *m[] = {"=", "   APLIKASI PENGELOLAAN DATA KEJUARAAN DAN PERLOMBAAN", "=",
+        "KELOLA DATA", "  [1] Tambah Data Peserta", "  [2] Tambah Data Kejuaraan",
+        "  [3] Daftarkan Peserta ke Kejuaraan", "  [4] Hapus Data Peserta", "  [5] Hapus Data Kejuaraan", "-",
+        "TAMPILKAN DATA", "  [6] Seluruh Peserta dan Kejuaraannya", "  [7] Peserta Berdasarkan Kejuaraan",
+        "  [8] Kejuaraan Berdasarkan Peserta", "  [9] Kejuaraan Terfavorit & Peserta Tersedikit", "-",
+        "  [0] Keluar", "="};
+    cout << endl;
+    for (const char *t : m) {
+        string x = t;
+        if (x == "=" || x == "-") cout << "+" << string(LM - 2, x[0]) << "+" << endl;
+        else cout << "| " << fit(x, LM - 4) << " |" << endl;
+    }
+    cout << "  Pilih menu : ";
 }
 
 void createListParent(ListParent &LP) { LP.firstParent = Nil; }
@@ -202,25 +289,22 @@ void tambahRelasi(ListParent LP, ListChild LC, ListRelasi &LR) {
 }
 
 void showAllPesertaKejuaraan(ListParent LP, ListRelasi LR) {
+    cetakJudul("DAFTAR SELURUH PESERTA DAN KEJUARAANNYA", LM);
     if (LP.firstParent == Nil) {
         cout << "Data peserta masih kosong." << endl;
         return;
     }
-    int no = 1;
+    int no = 0;
     for (adrParent P = LP.firstParent; P != Nil; P = P->next) {
-        cout << no++ << ". "; cetakPeserta(P); cout << endl;
-        bool ada = false;
-        for (adrRelasi R = LR.firstRelasi; R != Nil; R = R->next) {
-            if (R->peserta == P) {
-                cout << "     - "; cetakKejuaraan(R->kejuaraan); cout << endl;
-                ada = true;
-            }
-        }
-        if (!ada) cout << "     (belum mengikuti kejuaraan apa pun)" << endl;
+        garisKartu();
+        kartuPeserta(++no, P);
+        daftarKejuaraan(LR, P);
     }
+    garisKartu();
 }
 
 void showPesertaByKejuaraan(ListChild LC, ListRelasi LR) {
+    cetakJudul("PESERTA BERDASARKAN KEJUARAAN", LM);
     if (LC.firstChild == Nil) {
         cout << "Data kejuaraan masih kosong." << endl;
         return;
@@ -230,17 +314,14 @@ void showPesertaByKejuaraan(ListChild LC, ListRelasi LR) {
         cout << "Kejuaraan tidak ditemukan." << endl;
         return;
     }
-    cout << "Kejuaraan: "; cetakKejuaraan(C); cout << endl;
-    int no = 0;
-    for (adrRelasi R = LR.firstRelasi; R != Nil; R = R->next) {
-        if (R->kejuaraan == C) {
-            cout << "  " << ++no << ". "; cetakPeserta(R->peserta); cout << endl;
-        }
-    }
-    if (no == 0) cout << "  (belum ada peserta yang mengikuti kejuaraan ini)" << endl;
+    garisKartu();
+    kartuKejuaraan(1, C);
+    daftarPeserta(LR, C);
+    garisKartu();
 }
 
 void showKejuaraanByPeserta(ListParent LP, ListRelasi LR) {
+    cetakJudul("KEJUARAAN BERDASARKAN PESERTA", LM);
     if (LP.firstParent == Nil) {
         cout << "Data peserta masih kosong." << endl;
         return;
@@ -250,18 +331,15 @@ void showKejuaraanByPeserta(ListParent LP, ListRelasi LR) {
         cout << "Peserta tidak ditemukan." << endl;
         return;
     }
-    cout << "Peserta: "; cetakPeserta(P); cout << endl;
-    int no = 0;
-    for (adrRelasi R = LR.firstRelasi; R != Nil; R = R->next) {
-        if (R->peserta == P) {
-            cout << "  " << ++no << ". "; cetakKejuaraan(R->kejuaraan); cout << endl;
-        }
-    }
-    if (no == 0) cout << "  (peserta ini belum mengikuti kejuaraan apa pun)" << endl;
+    garisKartu();
+    kartuPeserta(1, P);
+    daftarKejuaraan(LR, P);
+    garisKartu();
 }
 
 void showStatistik(ListParent LP, ListChild LC, ListRelasi LR) {
-    cout << "=== Kejuaraan Paling Diminati ===" << endl;
+    cetakJudul("STATISTIK KEJUARAAN DAN PESERTA", LM);
+    cout << "\n>> KEJUARAAN PALING DIMINATI" << endl;
     if (LC.firstChild == Nil) {
         cout << "Data kejuaraan masih kosong." << endl;
     } else {
@@ -273,21 +351,19 @@ void showStatistik(ListParent LP, ListChild LC, ListRelasi LR) {
         if (maks == 0) {
             cout << "Belum ada peserta yang terdaftar pada kejuaraan mana pun." << endl;
         } else {
+            int no = 0;
             for (adrChild C = LC.firstChild; C != Nil; C = C->next) {
                 if (hitungRelasi(LR, Nil, C) == maks) {
-                    cetakKejuaraan(C);
-                    cout << "\n  Jumlah peserta: " << maks << endl;
-                    for (adrRelasi R = LR.firstRelasi; R != Nil; R = R->next) {
-                        if (R->kejuaraan == C) {
-                            cout << "    - " << R->peserta->info.namaPeserta << " (" << R->peserta->info.idPeserta << ")" << endl;
-                        }
-                    }
+                    garisKartu();
+                    kartuKejuaraan(++no, C);
+                    daftarPeserta(LR, C);
                 }
             }
+            garisKartu();
         }
     }
 
-    cout << "\n=== Peserta dengan Keikutsertaan Paling Sedikit ===" << endl;
+    cout << "\n>> PESERTA DENGAN KEIKUTSERTAAN PALING SEDIKIT" << endl;
     if (LP.firstParent == Nil) {
         cout << "Data peserta masih kosong." << endl;
     } else {
@@ -296,20 +372,14 @@ void showStatistik(ListParent LP, ListChild LC, ListRelasi LR) {
             int n = hitungRelasi(LR, P, Nil);
             if (mins == -1 || n < mins) mins = n;
         }
+        int no = 0;
         for (adrParent P = LP.firstParent; P != Nil; P = P->next) {
             if (hitungRelasi(LR, P, Nil) == mins) {
-                cetakPeserta(P);
-                cout << "\n  Jumlah kejuaraan diikuti: " << mins << endl;
-                if (mins == 0) {
-                    cout << "    - (belum mengikuti kejuaraan)" << endl;
-                } else {
-                    for (adrRelasi R = LR.firstRelasi; R != Nil; R = R->next) {
-                        if (R->peserta == P) {
-                            cout << "    - " << R->kejuaraan->info.namaKejuaraan << " (" << R->kejuaraan->info.idKejuaraan << ")" << endl;
-                        }
-                    }
-                }
+                garisKartu();
+                kartuPeserta(++no, P);
+                daftarKejuaraan(LR, P);
             }
         }
+        garisKartu();
     }
 }

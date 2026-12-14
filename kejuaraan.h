@@ -70,6 +70,10 @@ void tambahPeserta(ListParent &LP);
 void tambahKejuaraan(ListChild &LC);
 void tambahRelasi(ListParent LP, ListChild LC, ListRelasi &LR);
 
+void tampilMenu();
+void cetakJudul(string teks, int lebar);
+void jeda();
+
 void showAllPesertaKejuaraan(ListParent LP, ListRelasi LR);
 void showPesertaByKejuaraan(ListChild LC, ListRelasi LR);
 void showKejuaraanByPeserta(ListParent LP, ListRelasi LR);

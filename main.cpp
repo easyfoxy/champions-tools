@@ -27,27 +27,14 @@ int main() {
     string idTarget;
 
     do {
-        cout << "\n============================================================" << endl;
-        cout << "     APLIKASI PENGELOLAAN DATA KEJUARAAN DAN PERLOMBAAN     " << endl;
-        cout << "============================================================" << endl;
-        cout << "1. Tambah Data Peserta" << endl;
-        cout << "2. Tambah Data Kejuaraan" << endl;
-        cout << "3. Daftarkan Peserta ke Kejuaraan" << endl;
-        cout << "4. Hapus Data Peserta" << endl;
-        cout << "5. Hapus Data Kejuaraan" << endl;
-        cout << "6. Tampilkan Seluruh Peserta dan Kejuaraannya" << endl;
-        cout << "7. Tampilkan Peserta Berdasarkan Kejuaraan" << endl;
-        cout << "8. Tampilkan Kejuaraan Berdasarkan Peserta" << endl;
-        cout << "9. Tampilkan Kejuaraan Terfavorit & Peserta Tersedikit" << endl;
-        cout << "0. Keluar" << endl;
-        cout << "============================================================" << endl;
-        cout << "Pilih menu : ";
+        tampilMenu();
 
         if (!(cin >> pilihan)) {
             cin.clear();
             cin.ignore(1000, '\n');
             pilihan = -1;
         }
+        cin.ignore(1000, '\n');
         cout << endl;
 
         switch (pilihan) {
@@ -71,6 +58,7 @@ int main() {
             case 0: cout << "Program selesai. Terima kasih." << endl; break;
             default: cout << "Pilihan menu tidak valid." << endl;
         }
+        if (pilihan != 0) jeda();
     } while (pilihan != 0);
 
     return 0;
