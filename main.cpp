@@ -9,13 +9,37 @@ int main() {
     createListChild(LC);
     createListRelasi(LR);
 
-    adrParent P1 = alokasiParent({"108092500027", "Esya Firman Febriansah", "Telkom University Surabaya", 19});
-    adrParent P2 = alokasiParent({"108092500015", "Amalia Khansa Kamini", "Telkom University Surabaya", 19});
+    Peserta dataP1;
+    dataP1.idPeserta = "108092500027";
+    dataP1.namaPeserta = "Esya Firman Febriansah";
+    dataP1.asalInstansi = "Telkom University Surabaya";
+    dataP1.usia = 19;
+    adrParent P1 = alokasiParent(dataP1);
+
+    Peserta dataP2;
+    dataP2.idPeserta = "108092500015";
+    dataP2.namaPeserta = "Amalia Khansa Kamini";
+    dataP2.asalInstansi = "Telkom University Surabaya";
+    dataP2.usia = 19;
+    adrParent P2 = alokasiParent(dataP2);
+
     insertFirstParent(LP, P1);
     insertFirstParent(LP, P2);
 
-    adrChild C1 = alokasiChild({"K01", "Capture The Flag (CTF)", "Keamanan Siber", 2026});
-    adrChild C2 = alokasiChild({"K02", "UI/UX Design Challenge", "Desain & Kreatif", 2026});
+    Kejuaraan dataC1;
+    dataC1.idKejuaraan = "K01";
+    dataC1.namaKejuaraan = "Capture The Flag (CTF)";
+    dataC1.kategori = "Keamanan Siber";
+    dataC1.tahun = 2026;
+    adrChild C1 = alokasiChild(dataC1);
+
+    Kejuaraan dataC2;
+    dataC2.idKejuaraan = "K02";
+    dataC2.namaKejuaraan = "UI/UX Design Challenge";
+    dataC2.kategori = "Desain & Kreatif";
+    dataC2.tahun = 2026;
+    adrChild C2 = alokasiChild(dataC2);
+
     insertLastChild(LC, C1);
     insertLastChild(LC, C2);
 
@@ -33,8 +57,9 @@ int main() {
             cin.clear();
             cin.ignore(1000, '\n');
             pilihan = -1;
+        } else {
+            cin.ignore(1000, '\n');
         }
-        cin.ignore(1000, '\n');
         cout << endl;
 
         switch (pilihan) {
