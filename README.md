@@ -93,7 +93,7 @@ champions-tools/
 
 ## Daftar Anggota Kelompok
 
-| Nama Lengkap               | NIM            | / Program Studi                   |
+| Nama Lengkap               | NIM            | Kelas / Program Studi             |
 | :------------------------- | :------------- | :-------------------------------- |
 | **Amalia Khansa Kamini**   | `108092500015` | IT-08-01 / S1 Teknologi Informasi |
 | **Esya Firman Febriansah** | `108092500027` | IT-08-01 / S1 Teknologi Informasi |
