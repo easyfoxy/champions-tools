@@ -50,8 +50,8 @@ Program mengimplementasikan **Multi Linked List Model 3**, di mana entitas utama
 
 ```text
 champions-tools/
-├── Kejuaraan.h      # Deklarasi struct, pointer ADT, dan prototipe primitif/prosedur/fungsi
-├── Kejuaraan.cpp    # Implementasi operasi primitif, fitur utama, dan subprogram bantu
+├── kejuaraan.h      # Deklarasi struct, pointer ADT, dan prototipe primitif/prosedur/fungsi
+├── kejuaraan.cpp    # Implementasi operasi primitif, fitur utama, dan subprogram bantu
 ├── main.cpp         # Inisialisasi list, data awal, dan antarmuka menu konsol
 └── README.md        # Dokumentasi proyek
 ```
